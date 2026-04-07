@@ -13,14 +13,22 @@ from app.api.routes_evaluate import router as evaluate_router
 
 app = FastAPI(title="DualTrack Code Intelligence API")
 
+# ✅ IMPORTANT: Replace with your actual Vercel frontend URL
+origins = [
+    "http://localhost:3000",
+    "https://dualtrack-code-intelligence.vercel.app",
+]
+
+# ✅ Correct CORS setup
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=origins,  # 🔥 FIXED (was "*")
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+# ✅ Routes
 app.include_router(repo_router)
 app.include_router(parse_router)
 app.include_router(search_router)
@@ -31,11 +39,13 @@ app.include_router(validate_router)
 app.include_router(evaluate_router)
 
 
+# ✅ Root
 @app.get("/")
 def root():
     return {"message": "DualTrack backend is running"}
 
 
+# ✅ Health check
 @app.get("/health")
 def health_check():
     return {"status": "ok"}

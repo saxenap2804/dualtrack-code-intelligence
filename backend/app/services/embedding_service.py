@@ -14,3 +14,9 @@ def get_embedding(text: str):
     model = get_model()
     embedding = model.encode(text)
     return embedding.tolist()
+
+
+def get_embeddings(texts: list[str]):
+    model = get_model()
+    embeddings = model.encode(texts)
+    return embeddings.tolist()
